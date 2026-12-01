@@ -1,0 +1,74 @@
+mortgage_extractor.pipeline: classify: model=claude-haiku-4-5-20251001 in=2169 out=108 type=appraisal
+mortgage_extractor.pipeline: extract: model=claude-haiku-4-5-20251001 in=4123 out=401 tool=extract_appraisal
+{
+  "extraction": {
+    "borrower": {
+      "full_name": "Hartwell, J. and Hartwell, M.",
+      "coborrower_name": "Hartwell, M.",
+      "ssn_last4": null,
+      "date_of_birth": null,
+      "email": null,
+      "phone": null
+    },
+    "property": {
+      "address": "4827 Brookhaven Court, Fairhope, NC 28734",
+      "property_type": "single_family",
+      "property_type_detail": null,
+      "occupancy_type": "primary_residence",
+      "occupancy_type_detail": null,
+      "year_built": 1998,
+      "gross_living_area_sqft": 2400,
+      "hoa_dues_monthly": null,
+      "appraised_value": 410000.0
+    },
+    "loan": {
+      "amount": null,
+      "term_months": null,
+      "interest_rate": null,
+      "loan_purpose": null,
+      "loan_purpose_detail": null,
+      "loan_program": null
+    },
+    "income": {
+      "base_monthly": null,
+      "bonus_monthly": null,
+      "bonus_ytd": null,
+      "commission_monthly": null,
+      "overtime_monthly": null,
+      "other_monthly": null,
+      "stated_monthly_total": null
+    }
+  },
+  "validation": {
+    "consistent": true,
+    "discrepancies": []
+  }
+}
+mortgage_extractor.pipeline: classify: model=claude-haiku-4-5-20251001 in=1536 out=90 type=income_verification
+mortgage_extractor.pipeline: extract: model=claude-haiku-4-5-20251001 in=3695 out=285 tool=extract_income_verification
+Traceback (most recent call last):
+  File "/workspace/Build a Resilient Mortgage Document Extraction System/04-validate-mathematical-consistency/solution/.venv/bin/mortgage-extract", line 10, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/workspace/Build a Resilient Mortgage Document Extraction System/04-validate-mathematical-consistency/solution/mortgage_extractor/__main__.py", line 60, in main
+    extraction = pipeline.run(document_text)
+  File "/workspace/Build a Resilient Mortgage Document Extraction System/04-validate-mathematical-consistency/solution/mortgage_extractor/pipeline.py", line 96, in run
+    return self.extract(document_text, classification.document_type)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/Build a Resilient Mortgage Document Extraction System/04-validate-mathematical-consistency/solution/mortgage_extractor/pipeline.py", line 165, in extract
+    return MortgageExtraction.model_validate(normalized_input)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/workspace/Build a Resilient Mortgage Document Extraction System/04-validate-mathematical-consistency/solution/.venv/lib/python3.13/site-packages/pydantic/main.py", line 792, in model_validate
+    return cls.__pydantic_validator__.validate_python(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        obj,
+        ^^^^
+    ...<5 lines>...
+        by_name=by_name,
+        ^^^^^^^^^^^^^^^^
+    )
+    ^
+pydantic_core._pydantic_core.ValidationError: 1 validation error for MortgageExtraction
+loan
+  Input should be a valid dictionary or instance of Loan [type=model_type, input_value='{\n  "amount": <UNKNOWN>\n}', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/model_type

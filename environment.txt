@@ -1,0 +1,2 @@
+Python 3.13.0
+OS: Linux e47d038f29db56f440fafdfe9362a2f713a5c348-59dc9559d8-9m5xm 6.6.97+ #1 SMP Fri Aug 22 11:53:37 UTC 2025 x86_64 GNU/Linux
