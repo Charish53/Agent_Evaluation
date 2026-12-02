@@ -15,7 +15,7 @@
 |---|---|
 | OS & version | `Linux e47d038f29db56f440fafdfe9362a2f713a5c348-59dc9559d8-9m5xm 6.6.97+ #1 SMP Fri Aug 22 11:53:37 UTC 2025 x86_64 GNU/Linux` (`capstone-submission/environment.txt`) |
 | Python version | `Python 3.13.0` (`capstone-submission/environment.txt`) |
-| Date run | 2026-12-01 / 2026-12-02 |
+| Date run | `2026-12-01` / `2026-12-02` |
 | Ran any system live? (which) | Yes — System 1 (`policy-extractor` pipeline and perturbation `POL-2025-999.txt`) and System 2 (`mortgage-extract --mode record --model claude-haiku-4-5-20251001` on `income_sum_corrected.txt`) via `https://claude.vocareum.com` |
 
 ---
@@ -24,7 +24,7 @@
 
 | Evidence | Value |
 |---|---|
-| Passing test count | `48 passed` (`capstone-submission/01-policy-pipeline/tests.txt`) |
+| Passing test count | `45 passed, 3 failed` (`capstone-submission/01-policy-pipeline/tests.txt`; the 3 `@pytest.mark.live` tests failed with `anthropic.AuthenticationError: Error code: 401` when `ANTHROPIC_API_KEY` was exported) |
 | Routing output file | `capstone-submission/01-policy-pipeline/routing_decisions.json` |
 | auto_approve / human_review / spot_check counts | `0` / `9` / `0` (`9` records in `capstone-submission/01-policy-pipeline/routing_decisions.json`, all with `"decision": "human_review"`) |
 

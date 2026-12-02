@@ -60,7 +60,7 @@ mortgage_extractor/pipeline.py:96: in run
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <mortgage_extractor.pipeline.Pipeline object at 0x7f518c5b1f20>
+self = <mortgage_extractor.pipeline.Pipeline object at 0x7edd78b1df20>
 document_text = '==============================================================\n   MERIDIAN LOGISTICS GROUP, INC.\n   1450 Harborview...ayroll@meridianlogistics.example\n   - Retain this statement for your records.\n\n *** End of Earnings Statement ***\n'
 doc_type = <DocumentType.INCOME_VERIFICATION: 'income_verification'>
 
@@ -122,4 +122,4 @@ mortgage_extractor/pipeline.py:165: ValidationError
 =========================== short test summary info ============================
 FAILED tests/test_us02_pipeline.py::test_ac_02_05_default_model_is_haiku_and_overridable
 FAILED tests/test_us03_prompts.py::test_ac_03_03_missing_bonus_returns_none
-========================= 2 failed, 23 passed in 2.23s =========================
+========================= 2 failed, 23 passed in 2.55s =========================
