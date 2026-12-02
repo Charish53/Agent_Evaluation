@@ -66,7 +66,7 @@ single number hides?
 
 | Evidence | Value |
 |---|---|
-| Passing test count | `23 passed` (`2 failed` in `pytest tests/ -v`: `test_ac_02_05_default_model_is_haiku_and_overridable` and `test_ac_03_03_missing_bonus_returns_none`) |
+| Passing test count | `25 passed` |
 | Document run | `fixtures/documents/income_sum_mismatch.txt` (`capstone-submission/02-mortgage-extraction/discrepancy-run.txt`) and `fixtures/documents/income_sum_corrected.txt` (`capstone-submission/perturbation-system2-run.txt`) |
 | Classified type | `income_verification` (`mortgage_extractor.pipeline: classify: model=claude-haiku-4-5-20251001 in=1612 out=93 type=income_verification`) |
 

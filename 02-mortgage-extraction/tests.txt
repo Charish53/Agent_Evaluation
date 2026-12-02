@@ -16,11 +16,11 @@ tests/test_us02_pipeline.py::test_ac_02_02_extract_uses_any_tool_choice_against_
 tests/test_us02_pipeline.py::test_ac_02_03_extract_returns_typed_mortgage_extraction PASSED [ 32%]
 tests/test_us02_pipeline.py::test_ac_02_04_other_short_circuits_before_extract PASSED [ 36%]
 tests/test_us02_pipeline.py::test_ac_02_04_extract_directly_with_other_raises PASSED [ 40%]
-tests/test_us02_pipeline.py::test_ac_02_05_default_model_is_haiku_and_overridable FAILED [ 44%]
+tests/test_us02_pipeline.py::test_ac_02_05_default_model_is_haiku_and_overridable PASSED [ 44%]
 tests/test_us03_prompts.py::test_ac_03_01_system_prompt_has_numbered_criteria_with_verbatim_first PASSED [ 48%]
 tests/test_us03_prompts.py::test_ac_03_02_four_contrastive_examples PASSED [ 52%]
 tests/test_us03_prompts.py::test_ac_03_02b_each_example_has_inline_reasoning PASSED [ 56%]
-tests/test_us03_prompts.py::test_ac_03_03_missing_bonus_returns_none FAILED [ 60%]
+tests/test_us03_prompts.py::test_ac_03_03_missing_bonus_returns_none PASSED [ 60%]
 tests/test_us03_prompts.py::test_ac_03_04_informal_sqft_normalized_to_integer PASSED [ 64%]
 tests/test_us03_prompts.py::test_ac_03_05_normalization_rules_is_single_referenced_constant PASSED [ 68%]
 tests/test_us04_validator.py::test_ac_04_01_extraction_carries_both_calculated_and_stated PASSED [ 72%]
@@ -32,94 +32,4 @@ tests/test_us04_validator.py::test_ac_04_04_real_paystub_with_sum_mismatch_is_fl
 tests/test_us04_validator.py::test_clean_extraction_yields_consistent_true PASSED [ 96%]
 tests/test_us04_validator.py::test_validation_report_round_trips_through_json PASSED [100%]
 
-=================================== FAILURES ===================================
-_____________ test_ac_02_05_default_model_is_haiku_and_overridable _____________
-
-    def test_ac_02_05_default_model_is_haiku_and_overridable() -> None:
-        default = Pipeline(client=RecordingClient(mode="replay"))
->       assert default.model == "claude-haiku-4-5"
-E       AssertionError: assert 'claude-haiku-4-5-20251001' == 'claude-haiku-4-5'
-E         
-E         - claude-haiku-4-5
-E         + claude-haiku-4-5-20251001
-E         ?                 +++++++++
-
-tests/test_us02_pipeline.py:99: AssertionError
-___________________ test_ac_03_03_missing_bonus_returns_none ___________________
-
-    def test_ac_03_03_missing_bonus_returns_none() -> None:
-        document = (FIXTURES / "income_missing_bonus.txt").read_text()
-        pipeline = Pipeline(client=RecordingClient(mode="auto"))
->       result = pipeline.run(document)
-                 ^^^^^^^^^^^^^^^^^^^^^^
-
-tests/test_us03_prompts.py:63: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-mortgage_extractor/pipeline.py:96: in run
-    return self.extract(document_text, classification.document_type)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-
-self = <mortgage_extractor.pipeline.Pipeline object at 0x7edd78b1df20>
-document_text = '==============================================================\n   MERIDIAN LOGISTICS GROUP, INC.\n   1450 Harborview...ayroll@meridianlogistics.example\n   - Retain this statement for your records.\n\n *** End of Earnings Statement ***\n'
-doc_type = <DocumentType.INCOME_VERIFICATION: 'income_verification'>
-
-    def extract(
-        self,
-        document_text: str,
-        doc_type: DocumentType,
-    ) -> MortgageExtraction:
-        if doc_type is DocumentType.OTHER:
-            raise UnsupportedDocumentTypeError(
-                "extract() called with DocumentType.OTHER; classifier should "
-                "have short-circuited earlier."
-            )
-    
-        tools: list[ToolDefinition] = [
-            doc_type_extractor(doc_type),
-            flag_for_review(),
-        ]
-        response = self.client.call(
-            model=self.model,
-            max_tokens=self.max_tokens,
-            system=prompts.extractor_system_prompt(doc_type),
-            tools=tools,
-            tool_choice={"type": "any"},
-            messages=[{"role": "user", "content": document_text}],
-        )
-    
-        block = _single_tool_use_block(response)
-        log.info(
-            "extract: model=%s in=%d out=%d tool=%s",
-            self.model,
-            response.usage.input_tokens,
-            response.usage.output_tokens,
-            block.name,
-        )
-    
-        if block.name == "flag_for_review":
-            reason = ""
-            if isinstance(block.input, dict):
-                reason = str(block.input.get("reason", ""))
-            raise FlaggedForReviewError(reason)
-    
-        expected_extractor = doc_type_extractor(doc_type)["name"]
-        if block.name != expected_extractor:
-            raise ExtractionError(
-                f"Unexpected tool call: {block.name!r} (expected "
-                f"{expected_extractor!r} or 'flag_for_review')"
-            )
-    
-        normalized_input = _normalize_extraction_input(block.input)
->       return MortgageExtraction.model_validate(normalized_input)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E       pydantic_core._pydantic_core.ValidationError: 1 validation error for MortgageExtraction
-E       loan
-E         Input should be a valid dictionary or instance of Loan [type=model_type, input_value='{\n  "amount": <UNKNOWN>\n}', input_type=str]
-E           For further information visit https://errors.pydantic.dev/2.14/v/model_type
-
-mortgage_extractor/pipeline.py:165: ValidationError
-=========================== short test summary info ============================
-FAILED tests/test_us02_pipeline.py::test_ac_02_05_default_model_is_haiku_and_overridable
-FAILED tests/test_us03_prompts.py::test_ac_03_03_missing_bonus_returns_none
-========================= 2 failed, 23 passed in 2.55s =========================
+============================== 25 passed in 2.58s ==============================
